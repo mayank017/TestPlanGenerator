@@ -30,7 +30,7 @@ function App() {
     setErrorMsg('');
     
     try {
-      const res = await fetch('http://localhost:3001/api/test-connection', {
+      const res = await fetch('/api/test-connection', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ apiKey, model: llmName })
@@ -85,7 +85,7 @@ function App() {
       formData.append('model', llmName);
       formData.append('pdfFile', pdfFile);
 
-      const res = await fetch('http://localhost:3001/api/generate-plan', {
+      const res = await fetch('/api/generate-plan', {
         method: 'POST',
         body: formData
       });

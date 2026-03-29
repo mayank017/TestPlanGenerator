@@ -108,6 +108,10 @@ Do not wrap your response in any other commentary, just return the Markdown docu
   }
 });
 
-app.listen(port, () => {
-  console.log(`Test Planner Backend listening on port ${port}`);
-});
+if (require.main === module) {
+  app.listen(port, () => {
+    console.log(`Test Planner Backend listening on port ${port}`);
+  });
+}
+
+module.exports = app;
